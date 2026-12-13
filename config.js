@@ -25,7 +25,7 @@ const ball = {
   color: r.WHITE,
 };
 
-const bricks = g.createBricks(screen, 5, 5);
+const bricks = g.createBricks(screen, 5, 9);
 
 module.exports = {
   screen,
