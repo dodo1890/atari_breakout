@@ -1,31 +1,29 @@
 const r = require("raylib");
 
-const createObstacles = () => {
-    const result = [];
-    const rows = 3;
-    const coloums = 6;
-    const width = 1000 / coloums;
-    const height = 80;
+const createBricks = (screen, rows, coloums) => {
+  const { WIDTH, HEIGHT } = screen;
+  const result = [];
+  const width = WIDTH / coloums;
+  const height = (HEIGHT / rows) * 2;
 
-    for (let row = 0; rows < 5; row++) {
-        for (let coloum = 0; coloum < coloums; coloum++) {
-            const x = coloum * width;
-            const y = row * height;
-            const color = r.RED;
-            result.push({ x, y, width, height, color });
-        }
+  for (let row = 0; rows < 5; row++) {
+    for (let coloum = 0; coloum < coloums; coloum++) {
+      const x = coloum * width;
+      const y = row * height;
+      const color = r.RED;
+      result.push({ x, y, width, height, color });
     }
-    return result;
+  }
+  return result;
 };
 
-const obstacles = createObstacles();
-const draw = () => {
-    obstacles.forEach((obst) => {
-        const { x, y, width, height, color } = obst;
-        r.DrawRectangle(x, y, width - 20, height - 30, color);
-    });
+const draw = (bricks) => {
+  bricks.forEach((brick) => {
+    const { x, y, width, height, color } = brick;
+    r.DrawRectangle(x, y, width - 20, height - 30, color);
+  });
 };
 module.exports = {
-    draw,
+  draw,
+  createBricks,
 };
-r;
