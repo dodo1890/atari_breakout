@@ -25,7 +25,10 @@ const ball = {
   color: r.WHITE,
 };
 
-const bricks = g.createBricks(screen, 5, 9);
+const checkColide = (circle, rectagle) => {
+  r.CheckCollisionCircleRec(circle, rec);
+};
+const bricks = g.createBricks(screen, 5, 9, 5, 50, 5);
 
 module.exports = {
   screen,
