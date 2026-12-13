@@ -2,7 +2,7 @@ const r = require("raylib");
 
 const createBricks = (screen, rows, coloums) => {
   const { WIDTH, HEIGHT } = screen;
-  const result = [];
+  const bricks = [];
   const width = WIDTH / coloums;
   const height = (HEIGHT / rows) * 2;
 
@@ -11,10 +11,10 @@ const createBricks = (screen, rows, coloums) => {
       const x = coloum * width;
       const y = row * height;
       const color = r.RED;
-      result.push({ x, y, width, height, color });
+      bricks.push({ x, y, width, height, color });
     }
   }
-  return result;
+  return bricks;
 };
 
 const draw = (bricks) => {
