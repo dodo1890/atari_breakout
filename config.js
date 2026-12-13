@@ -21,7 +21,7 @@ const ball = {
   radius: 10,
   x: paddle.x + paddle.width / 2,
   y: screen.HEIGHT - 30,
-  velocity: { x: 10, y: 10 },
+  velocity: { x: 30, y: 10 },
   color: r.WHITE,
 };
 
